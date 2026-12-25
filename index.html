@@ -1,144 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pentanova Tourist Safety</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PENTANOVA — Tourist Safety 360</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      margin: 0;
-      padding: 16px;
-      background: #0f172a;
-      color: #f8fafc;
-      display: flex;
-      justify-content: center;
-    }
-    .app {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .card {
-      background: #1e293b;
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid #334155;
-    }
-    h1 { margin: 0 0 6px; font-size: 22px; }
-    p { margin: 0; color: #94a3b8; font-size: 14px; }
-    .sos-btn {
-      width: 100%;
-      padding: 20px;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      border: none;
-      border-radius: 14px;
-      background: #dc2626;
-      color: #fff;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.5; padding-bottom: 40px; }
+    .container { max-width: 560px; margin: 0 auto; padding: 16px; }
+    .header { text-align: center; padding: 24px 16px; background: linear-gradient(135deg, #0284c7, #1e3a8a); border-radius: 16px; margin-bottom: 16px; }
+    .header h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    .header p { font-size: 0.92rem; color: #e0f2fe; }
+    .lang-bar { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
+    .lang-btn { flex: 1; padding: 10px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: #2563eb; border-color: #60a5fa; }
+    .card { background: #1e293b; border-radius: 14px; padding: 18px; margin-bottom: 16px; border: 1px solid #334155; }
+    .sos-btn { width: 100%; padding: 18px; background: #dc2626; color: #fff; border: none; border-radius: 12px; font-size: 1.15rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(220,38,38,0.45); }
     .sos-btn:active { transform: scale(0.98); }
-    .status-box {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: #0f172a;
-      font-size: 13px;
-      color: #cbd5e1;
-      line-height: 1.5;
-    }
-    .status-box a { color: #38bdf8; word-break: break-all; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .call-btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: #334155;
-      color: #f8fafc;
-      padding: 12px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-    }
-    .call-btn span { display: block; font-size: 18px; color: #fbbf24; }
-    .wa-btn {
-      display: none;
-      width: 100%;
-      margin-top: 10px;
-      text-align: center;
-      text-decoration: none;
-      background: #16a34a;
-      color: #fff;
-      padding: 12px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 15px;
-    }
+    .status-box { margin-top: 12px; padding: 12px; background: #0f172a; border-radius: 10px; font-size: 0.92rem; color: #cbd5e1; word-break: break-word; }
+    .share-row { display: none; gap: 10px; margin-top: 12px; }
+    .share-btn { flex: 1; text-align: center; padding: 11px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.9rem; color: #fff; }
+    .wa-btn { background: #16a34a; }
+    .map-btn { background: #0284c7; }
+    .helplines { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .dial-btn { display: block; text-align: center; padding: 14px 8px; background: #0f172a; border: 1px solid #475569; border-radius: 10px; color: #fbbf24; text-decoration: none; font-weight: 700; font-size: 1rem; }
+    .dial-btn span { display: block; color: #e2e8f0; font-size: 0.8rem; font-weight: 400; margin-top: 3px; }
+    h2 { font-size: 1.1rem; margin-bottom: 8px; color: #38bdf8; }
+    p.desc { font-size: 0.92rem; color: #cbd5e1; }
+    ul.team { list-style: none; margin-top: 8px; font-size: 0.92rem; color: #e2e8f0; }
+    ul.team li { padding: 4px 0; border-bottom: 1px solid #334155; }
+    ul.team li:last-child { border-bottom: none; }
+    .footer { text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 10px; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="card">
-      <h1>Pentanova Tourist Safety</h1>
-      <p>Smart tourist safety and emergency alert system.</p>
+  <div class="container">
+    <div class="header">
+      <h1>🛡️ Tourist Safety 360</h1>
+      <p id="subtitle">Travel Smart. Stay Safe. Explore Freely.</p>
+    </div>
+
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('en', this)">English</button>
+      <button class="lang-btn" onclick="setLang('hi', this)">हिन्दी</button>
+      <button class="lang-btn" onclick="setLang('kn', this)">ಕನ್ನಡ</button>
     </div>
 
     <div class="card">
-      <button class="sos-btn" onclick="triggerSOS()">🚨 SEND SOS / LOCATION</button>
-      <div class="status-box" id="status">Tap the button above to get your live GPS coordinates.</div>
-      <a id="waLink" class="wa-btn" href="#" target="_blank" rel="noopener">Share Alert on WhatsApp</a>
-    </div>
-
-    <div class="card">
-      <p style="color:#f8fafc; font-weight:600;">Quick Emergency Helplines (India)</p>
-      <div class="grid">
-        <a class="call-btn" href="tel:112"><span>112</span>National Emergency</a>
-        <a class="call-btn" href="tel:100"><span>100</span>Police</a>
-        <a class="call-btn" href="tel:108"><span>108</span>Ambulance</a>
-        <a class="call-btn" href="tel:1363"><span>1363</span>Tourist Helpline</a>
+      <button class="sos-btn" id="sosBtn" onclick="getLiveLocation()">🚨 SEND SOS / LIVE LOCATION</button>
+      <div class="status-box" id="status">Tap the SOS button to fetch and share your live GPS location.</div>
+      <div class="share-row" id="shareRow">
+        <a id="waLink" class="share-btn wa-btn" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <a id="mapLink" class="share-btn map-btn" target="_blank" rel="noopener">Open in Maps</a>
       </div>
     </div>
+
+    <div class="card">
+      <h2 id="helplineTitle">Quick Emergency Helplines (India)</h2>
+      <div class="helplines">
+        <a class="dial-btn" href="tel:112">112<span id="h112">National Emergency</span></a>
+        <a class="dial-btn" href="tel:100">100<span id="h100">Police</span></a>
+        <a class="dial-btn" href="tel:108">108<span id="h108">Ambulance</span></a>
+        <a class="dial-btn" href="tel:1363">1363<span id="h1363">Tourist Helpline</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="aboutTitle">About This Project</h2>
+      <p class="desc" id="aboutText">
+        Tourist Safety 360 is a smart tourist safety and emergency alert system built by Team PENTANOVA (CSE-A, 1st Semester IPBL) to provide instant SOS alerts, live GPS sharing, Indian emergency helplines, and multi-language support.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 id="teamTitle">Team PENTANOVA</h2>
+      <ul class="team">
+        <li>Anusha Paris Timmannavar</li>
+        <li>Lavanya K S</li>
+        <li>Bhuvana H P</li>
+        <li>Chandrakala N</li>
+        <li>Sneha R</li>
+      </ul>
+      <p class="desc" style="margin-top: 10px; font-size: 0.85rem;">
+        📍 Field Visit: Lalbagh Botanical Garden, Bengaluru<br>
+        🏫 K.S. Institute of Technology (CSE-A, 1st Sem IPBL)
+      </p>
+    </div>
+
+    <div class="footer">PENTANOVA © 2026 — Smart Tourist Safety & Emergency Alert System</div>
   </div>
 
   <script>
-    function triggerSOS() {
-      const status = document.getElementById("status");
-      const waLink = document.getElementById("waLink");
+    const translations = {
+      en: {
+        subtitle: "Travel Smart. Stay Safe. Explore Freely.",
+        sosBtn: "🚨 SEND SOS / LIVE LOCATION",
+        statusIdle: "Tap the SOS button to fetch and share your live GPS location.",
+        statusFetch: "Fetching live GPS location... Please tap Allow if asked.",
+        statusErr: "Location access was denied or unavailable. Turn on GPS and allow location in your browser.",
+        helplineTitle: "Quick Emergency Helplines (India)",
+        h112: "National Emergency", h100: "Police", h108: "Ambulance", h1363: "Tourist Helpline",
+        aboutTitle: "About This Project",
+        aboutText: "Tourist Safety 360 is a smart tourist safety and emergency alert system built by Team PENTANOVA (CSE-A, 1st Semester IPBL) to provide instant SOS alerts, live GPS sharing, Indian emergency helplines, and multi-language support.",
+        teamTitle: "Team PENTANOVA"
+      },
+      hi: {
+        subtitle: "समझदारी से यात्रा करें। सुरक्षित रहें। खुलकर घूमें।",
+        sosBtn: "🚨 एसओएस / लाइव लोकेशन भेजें",
+        statusIdle: "अपनी लाइव जीपीएस लोकेशन प्राप्त करने और साझा करने के लिए एसओएस बटन दबाएँ।",
+        statusFetch: "लाइव जीपीएस लोकेशन प्राप्त की जा रही है... कृपया अनुमति दें।",
+        statusErr: "लोकेशन अनुमति अस्वीकार की गई या उपलब्ध नहीं है। कृपया जीपीएस चालू करें।",
+        helplineTitle: "त्वरित आपातकालीन हेल्पलाइन (भारत)",
+        h112: "राष्ट्रीय आपातकाल", h100: "पुलिस", h108: "एम्बुलेंस", h1363: "पर्यटक हेल्पलाइन",
+        aboutTitle: "इस प्रोजेक्ट के बारे में",
+        aboutText: "टूरिस्ट सेफ्टी 360 टीम पेंटानेवा (CSE-A, प्रथम सेमेस्टर IPBL) द्वारा बनाया गया एक स्मार्ट पर्यटक सुरक्षा और आपातकालीन अलर्ट सिस्टम है।",
+        teamTitle: "टीम पेंटानेवा (PENTANOVA)"
+      },
+      kn: {
+        subtitle: "ಜಾಣತನದಿಂದ ಪ್ರಯಾಣಿಸಿ. ಸುರಕ್ಷಿತವಾಗಿರಿ. ಮುಕ್ತವಾಗಿ ಸುತ್ತಾಡಿ.",
+        sosBtn: "🚨 ಎಸ್‌ಒಎಸ್ / ಲೈವ್ ಲೊಕೇಶನ್ ಕಳುಹಿಸಿ",
+        statusIdle: "ನಿಮ್ಮ ಲೈವ್ ಜಿಪಿಎಸ್ ಸ್ಥಳವನ್ನು ಪಡೆಯಲು ಮತ್ತು ಹಂಚಿಕೊಳ್ಳಲು ಎಸ್‌ಒಎಸ್ ಬಟನ್ ಒತ್ತಿರಿ.",
+        statusFetch: "ಲೈವ್ ಜಿಪಿಎಸ್ ಸ್ಥಳವನ್ನು ಪಡೆಯಲಾಗುತ್ತಿದೆ... ದಯವಿಟ್ಟು ಅನುಮತಿ ನೀಡಿ.",
+        statusErr: "ಸ್ಥಳದ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ ಅಥವಾ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಜಿಪಿಎಸ್ ಆನ್ ಮಾಡಿ.",
+        helplineTitle: "ತುರ್ತು ಸಹಾಯವಾಣಿಗಳು (ಭಾರತ)",
+        h112: "ರಾಷ್ಟ್ರೀಯ ತುರ್ತು", h100: "ಪೊಲೀಸ್", h108: "ಆಂಬ್ಯುಲೆನ್ಸ್", h1363: "ಪ್ರವಾಸಿ ಸಹಾಯವಾಣಿ",
+        aboutTitle: "ಈ ಯೋಜನೆಯ ಬಗ್ಗೆ",
+        aboutText: "ಟೂರಿಸ್ಟ್ ಸೇಫ್ಟಿ 360 ಎಂಬುದು ಟೀಮ್ ಪೆಂಟನೋವಾ (CSE-A, 1ನೇ ಸೆಮಿಸ್ಟರ್ IPBL) ನಿರ್ಮಿಸಿದ ಸ್ಮಾರ್ಟ್ ಪ್ರವಾಸಿ ಸುರಕ್ಷತೆ ಮತ್ತು ತುರ್ತು ಎಚ್ಚರಿಕೆ ವ್ಯವಸ್ಥೆಯಾಗಿದೆ.",
+        teamTitle: "ಟೀಮ್ ಪೆಂಟನೋವಾ (PENTANOVA)"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLang(lang, btn) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('sosBtn').textContent = t.sosBtn;
+      document.getElementById('status').textContent = t.statusIdle;
+      document.getElementById('helplineTitle').textContent = t.helplineTitle;
+      document.getElementById('h112').textContent = t.h112;
+      document.getElementById('h100').textContent = t.h100;
+      document.getElementById('h108').textContent = t.h108;
+      document.getElementById('h1363').textContent = t.h1363;
+      document.getElementById('aboutTitle').textContent = t.aboutTitle;
+      document.getElementById('aboutText').textContent = t.aboutText;
+      document.getElementById('teamTitle').textContent = t.teamTitle;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function getLiveLocation() {
+      const status = document.getElementById('status');
+      const shareRow = document.getElementById('shareRow');
+      const t = translations[currentLang];
 
       if (!navigator.geolocation) {
-        status.textContent = "GPS is not supported on this browser.";
+        status.textContent = t.statusErr;
         return;
       }
 
-      status.textContent = "Fetching live GPS location...";
+      status.textContent = t.statusFetch;
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const lat = pos.coords.latitude.toFixed(5);
-          const lng = pos.coords.longitude.toFixed(5);
-          const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
-          status.innerHTML = `<strong>Location found:</strong><br>Lat: ${lat}, Lng: ${lng}<br><a href="${mapsUrl}" target="_blank" rel="noopener">Open in Google Maps</a>`;
-
-          const msg = encodeURIComponent(`EMERGENCY! I need help. My live location is: ${mapsUrl}`);
-          waLink.href = `https://wa.me/?text=${msg}`;
-          waLink.style.display = "block";
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          const msg = encodeURIComponent(`🚨 EMERGENCY SOS! I need help. My live location: ${mapsUrl}`);
+          status.innerHTML = `✅ <strong>Live Location Found:</strong><br>Lat: ${lat}, Lng: ${lng}`;
+          document.getElementById('waLink').href = `https://wa.me/?text=${msg}`;
+          document.getElementById('mapLink').href = mapsUrl;
+          shareRow.style.display = 'flex';
         },
         () => {
-          status.textContent = "Location permission denied. Please allow location access in your browser.";
-        }
+          status.textContent = t.statusErr;
+          shareRow.style.display = 'none';
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
       );
     }
   </script>
 </body>
 </html>
-
